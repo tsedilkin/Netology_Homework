@@ -1,0 +1,13 @@
+{
+  "name": "image-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Image Manager: frontend builds into backend/public and is served like images",
+  "scripts": {
+    "install:all": "npm --prefix frontend install && npm --prefix backend install",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend start",
+    "dev:frontend": "npm --prefix frontend start"
+  }
+}

@@ -1,0 +1,198 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background-color: #ececec;
+  background-image:
+    linear-gradient(#d7d7d7 1px, transparent 1px),
+    linear-gradient(90deg, #d7d7d7 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.helpdesk {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+.helpdesk__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.helpdesk__loader {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+.helpdesk__error {
+  color: #a33;
+}
+
+.helpdesk__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  border: 1.5px solid #333;
+  border-radius: 999px;
+  background: #fff;
+  color: #222;
+  padding: 8px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.btn:hover {
+  background: #f5f5f5;
+}
+
+.btn--add {
+  font-weight: 500;
+}
+
+.ticket {
+  background: transparent;
+}
+
+.ticket__row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto 34px 34px;
+  gap: 10px;
+  align-items: start;
+  border: 1.5px solid #333;
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.ticket__status,
+.ticket__btn {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid #333;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+  color: #222;
+}
+
+.ticket__status--done {
+  background: #f0f0f0;
+  font-weight: 700;
+}
+
+.ticket__body {
+  cursor: pointer;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.ticket__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.ticket__description {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.ticket__created {
+  font-size: 13px;
+  color: #333;
+  padding-top: 6px;
+  white-space: nowrap;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(120, 120, 120, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal {
+  width: min(420px, 100%);
+  background: #fff;
+  border: 1.5px solid #333;
+  border-radius: 18px;
+  padding: 22px 24px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.modal__title {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.modal__label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.modal__input,
+.modal__textarea {
+  width: 100%;
+  border: 1.5px solid #333;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  background: #fff;
+}
+
+.modal__textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.modal__text {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}

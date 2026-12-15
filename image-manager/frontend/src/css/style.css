@@ -1,0 +1,109 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background-color: #ececec;
+  background-image:
+    linear-gradient(#d7d7d7 1px, transparent 1px),
+    linear-gradient(90deg, #d7d7d7 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.dropzone {
+  border: 2px solid #333;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dropzone--active {
+  background: rgba(255, 255, 255, 0.95);
+  border-style: dashed;
+}
+
+.dropzone__text {
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.dropzone__input {
+  display: none;
+}
+
+.gallery {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border: 1.5px solid #333;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid #333;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.status {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #555;
+  min-height: 1.2em;
+}
+
+.status--error {
+  color: #a33;
+}

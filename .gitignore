@@ -1,0 +1,15 @@
+.DS_Store
+**/.DS_Store
+**/node_modules/
+**/dist/
+**/*.log
+.env
+.env.*
+yarn.lock
+**/yarn.lock
+
+# Image Manager runtime
+image-manager/backend/uploads/*
+!image-manager/backend/uploads/.gitkeep
+image-manager/backend/public/*
+!image-manager/backend/public/.gitkeep
