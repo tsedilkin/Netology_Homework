@@ -1,11 +1,16 @@
 import createRequest from './api/createRequest';
+import { getApiUrl } from './config';
 
 /**
  * Класс для связи с сервером.
  */
 export default class TicketService {
-  constructor(baseUrl = process.env.API_URL) {
-    this.baseUrl = baseUrl.replace(/\/$/, '');
+  constructor(baseUrl = getApiUrl()) {
+    this.baseUrl = String(baseUrl || '').replace(/\/$/, '');
+  }
+
+  setBaseUrl(baseUrl) {
+    this.baseUrl = String(baseUrl || '').replace(/\/$/, '');
   }
 
   buildUrl(method, id) {

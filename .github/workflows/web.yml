@@ -30,6 +30,10 @@ jobs:
           cache: 'npm'
           cache-dependency-path: helpdesk/frontend/package-lock.json
       - run: npm ci
+      # API_URL (vars.API_URL) — опциональный URL backend при сборке для Pages.
+      # Без него клиент использует localhost:7070 и поле/?host= на странице.
+      # Локально: helpdesk/backend → npm start (порт 7070).
+      # Pages: задеплойте backend (Render) и укажите URL в поле, ?host= или vars.API_URL.
       - name: Build
         env:
           PUBLIC_PATH: /Netology_Homework/

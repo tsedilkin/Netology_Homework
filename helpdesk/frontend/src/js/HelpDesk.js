@@ -1,5 +1,12 @@
 import TicketForm from './TicketForm';
 import TicketView from './TicketView';
+import {
+  getApiUrl,
+  setApiUrl,
+  isLikelyUnreachableLocalBackend,
+  backendHelpMessage,
+  pagesLocalhostHint,
+} from './config';
 
 /**
  * Основной класс приложения
@@ -20,6 +27,24 @@ export default class HelpDesk {
   init() {
     this.container.innerHTML = `
       <div class="helpdesk">
+        <div class="helpdesk__config">
+          <label class="helpdesk__config-label" for="api-url">Адрес backend (API)</label>
+          <div class="helpdesk__config-row">
+            <input
+              id="api-url"
+              class="helpdesk__config-input"
+              type="url"
+              placeholder="http://localhost:7070 или https://….onrender.com"
+              autocomplete="off"
+            />
+            <button type="button" class="btn" data-action="save-api">Сохранить</button>
+          </div>
+          <p class="helpdesk__config-help">
+            Можно также открыть страницу с <code>?host=https://YOUR_HOST</code>
+            — адрес сохранится в localStorage.
+          </p>
+          <p class="helpdesk__hint" data-id="api-hint" hidden></p>
+        </div>
         <div class="helpdesk__toolbar">
           <button type="button" class="btn btn--add" data-action="add">Добавить тикет</button>
         </div>
@@ -30,12 +55,65 @@ export default class HelpDesk {
 
     this.listEl = this.container.querySelector('.helpdesk__list');
     this.loaderEl = this.container.querySelector('.helpdesk__loader');
+    this.apiInput = this.container.querySelector('#api-url');
+    this.hintEl = this.container.querySelector('[data-id="api-hint"]');
+
+    this.apiInput.value = getApiUrl();
+
+    if (isLikelyUnreachableLocalBackend()) {
+      this.showHint(pagesLocalhostHint());
+    }
+
+    this.container.querySelector('[data-action="save-api"]').addEventListener('click', () => {
+      this.applyApiFromInput();
+    });
+
+    this.apiInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        this.applyApiFromInput();
+      }
+    });
 
     this.container.querySelector('[data-action="add"]').addEventListener('click', () => {
       this.onAdd();
     });
 
     this.listEl.addEventListener('click', (event) => this.onListClick(event));
+    this.loadTickets();
+  }
+
+  showHint(text) {
+    this.hintEl.hidden = false;
+    this.hintEl.textContent = text;
+  }
+
+  hideHint() {
+    this.hintEl.hidden = true;
+    this.hintEl.textContent = '';
+  }
+
+  applyApiFromInput() {
+    const url = this.apiInput.value.trim().replace(/\/$/, '');
+    if (!url) {
+      this.showHint('Укажите адрес сервера (например http://localhost:7070)');
+      return;
+    }
+
+    try {
+      const parsed = new URL(url);
+      if (!/^https?:$/i.test(parsed.protocol)) {
+        throw new Error('bad protocol');
+      }
+    } catch (e) {
+      this.showHint('Некорректный URL. Пример: https://your-service.onrender.com');
+      return;
+    }
+
+    setApiUrl(url);
+    this.ticketService.setBaseUrl(url);
+    this.apiInput.value = url;
+    this.hideHint();
     this.loadTickets();
   }
 
@@ -51,8 +129,10 @@ export default class HelpDesk {
       if (error) {
         console.error(error);
         this.listEl.innerHTML = `<p class="helpdesk__error">Не удалось загрузить тикеты</p>`;
+        this.showHint(backendHelpMessage(this.ticketService.baseUrl));
         return;
       }
+      this.hideHint();
       this.tickets = data || [];
       this.renderList();
     });
@@ -113,6 +193,7 @@ export default class HelpDesk {
           this.setLoading(false);
           if (error) {
             console.error(error);
+            this.showHint(backendHelpMessage(this.ticketService.baseUrl));
             return;
           }
           this.loadTickets();
@@ -127,6 +208,7 @@ export default class HelpDesk {
       this.setLoading(false);
       if (error || !ticket) {
         console.error(error);
+        this.showHint(backendHelpMessage(this.ticketService.baseUrl));
         return;
       }
 
@@ -151,6 +233,7 @@ export default class HelpDesk {
           this.setLoading(false);
           if (updateError) {
             console.error(updateError);
+            this.showHint(backendHelpMessage(this.ticketService.baseUrl));
             return;
           }
           if (this.expandedId === id) {
@@ -172,6 +255,7 @@ export default class HelpDesk {
         this.setLoading(false);
         if (error) {
           console.error(error);
+          this.showHint(backendHelpMessage(this.ticketService.baseUrl));
           return;
         }
         if (this.expandedId === id) {
@@ -193,6 +277,7 @@ export default class HelpDesk {
       this.setLoading(false);
       if (error) {
         console.error(error);
+        this.showHint(backendHelpMessage(this.ticketService.baseUrl));
         return;
       }
       this.loadTickets();
@@ -212,6 +297,7 @@ export default class HelpDesk {
       this.setLoading(false);
       if (error || !ticket) {
         console.error(error);
+        this.showHint(backendHelpMessage(this.ticketService.baseUrl));
         return;
       }
       this.expandedId = id;
